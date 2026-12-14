@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>yourname // 数通工程师个人主页</title>
+  <meta name="description" content="数通工程师个人主页 — 网络项目、技能与知识分享。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="prompt">~</span><span data-bind="brandPath">/home/yourname</span></a>
+    <nav id="primaryNav" class="nav" aria-label="主导航">
+      <a href="#about">关于</a>
+      <a href="#skills">技能</a>
+      <a href="#projects">项目</a>
+      <a href="#notes">知识</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <div class="topbar-actions">
+      <button id="themeToggle" class="icon-btn" aria-label="切换主题" title="切换主题">◐</button>
+      <button id="navToggle" class="icon-btn nav-toggle" aria-label="展开菜单" aria-controls="primaryNav" aria-expanded="false" title="展开菜单">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="section hero">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow"><span class="dot"></span><span data-bind="heroEyebrow">SYSTEM ONLINE — 欢迎访问我的终端</span></p>
+          <h1 class="hero-title">你好，我是 <span class="accent" data-bind="name">Your Name</span><span class="cursor">_</span></h1>
+          <p class="hero-sub" id="heroTags">
+            <span class="tag">数通工程师</span>
+            <span class="tag">路由交换 / 数据中心网络</span>
+            <span class="tag">网络自动化</span>
+          </p>
+          <p class="typewriter-line">
+            <span class="prompt">$</span> <span id="typewriter"></span>
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">查看项目 →</a>
+            <a class="btn btn-ghost" href="#notes">知识共享 →</a>
+          </div>
+        </div>
+
+        <!-- 终端自我介绍：有效信息，对辅助技术可读 -->
+        <div class="terminal-card">
+          <div class="terminal-head">
+            <span class="win-dot red" aria-hidden="true"></span><span class="win-dot yellow" aria-hidden="true"></span><span class="win-dot green" aria-hidden="true"></span>
+            <span class="terminal-title">whoami.sh</span>
+          </div>
+          <pre class="terminal-body" id="whoamiBody">$ whoami
+<span class="t-key">name</span>    : Your Name
+<span class="t-key">role</span>    : 数通工程师 / Network Engineer
+<span class="t-key">stack</span>   : BGP / OSPF / MPLS / VLAN
+<span class="t-key">vendor</span>  : 华为 / 华三 / 思科
+<span class="t-key">focus</span>   : 数据中心网络 / 网络自动化
+<span class="t-key">location</span>: 中国
+<span class="t-key">status</span>  : <span class="t-ok">● 网络稳定运行中</span>
+
+$ display current-configuration
+<span class="t-dim">让每一个数据包都走对路 — since 20xx.</span></pre>
+        </div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true">↓ scroll to explore</div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="section-head">
+        <span class="idx">01.</span>
+        <h2>关于我<span class="cursor small" aria-hidden="true">_</span></h2>
+        <div class="line"></div>
+      </div>
+      <div class="about-grid">
+        <p class="about-text" id="aboutText">
+          我是一名专注于<strong>数据通信与网络基础设施</strong>的工程师，日常与交换机、路由器、防火墙和数据中心网络打交道。
+          从<strong>路由协议调优</strong>到<strong>网络故障排查</strong>，从割接方案设计到自动化运维脚本，喜欢把复杂的网络问题拆解成清晰、可落地的方案。
+          相信<span class="accent">稳定的网络</span>与<span class="accent">清晰的文档</span>同样重要。工作之外，我会整理技术笔记、分享实战经验，也乐于和同行交流。
+        </p>
+        <div class="stats" id="statsGrid">
+          <div class="stat"><span class="stat-num" data-count="5">0</span><span class="stat-label">年数通经验</span></div>
+          <div class="stat"><span class="stat-num" data-count="30">0</span><span class="stat-label">网络割接项目</span></div>
+          <div class="stat"><span class="stat-num" data-count="120">0</span><span class="stat-label">技术笔记</span></div>
+          <div class="stat"><span class="stat-num" data-count="999">0</span><span class="stat-label">故障案例 / 热爱</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section">
+      <div class="section-head">
+        <span class="idx">02.</span>
+        <h2>技能栈<span class="cursor small" aria-hidden="true">_</span></h2>
+        <div class="line"></div>
+      </div>
+      <div class="skills-grid" id="skillsGrid">
+        <article class="skill-card">
+          <h3><span class="prompt">#</span> 路由与交换</h3>
+          <ul class="chips">
+            <li>BGP</li><li>OSPF</li><li>IS-IS</li><li>MPLS</li><li>VLAN</li><li>STP</li><li>VRRP</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <h3><span class="prompt">#</span> 厂商 &amp; 设备</h3>
+          <ul class="chips">
+            <li>华为</li><li>华三 H3C</li><li>思科 Cisco</li><li>锐捷</li><li>防火墙</li><li>负载均衡</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <h3><span class="prompt">#</span> 网络工具</h3>
+          <ul class="chips">
+            <li>Wireshark</li><li>eNSP</li><li>HCL</li><li>GNS3</li><li>MTR</li><li>IP SLA</li>
+          </ul>
+        </article>
+        <article class="skill-card">
+          <h3><span class="prompt">#</span> 自动化 &amp; 运维</h3>
+          <ul class="chips">
+            <li>Python</li><li>Shell</li><li>Netmiko</li><li>Ansible</li><li>Zabbix</li><li>Grafana</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="section-head">
+        <span class="idx">03.</span>
+        <h2>精选项目<span class="cursor small" aria-hidden="true">_</span></h2>
+        <div class="line"></div>
+      </div>
+      <div class="projects-grid" id="projectGrid">
+        <!-- 项目卡片由 script.js 渲染 -->
+      </div>
+    </section>
+
+    <!-- 知识共享 -->
+    <section id="notes" class="section">
+      <div class="section-head">
+        <span class="idx">04.</span>
+        <h2>知识共享<span class="cursor small" aria-hidden="true">_</span></h2>
+        <div class="line"></div>
+      </div>
+      <p class="notes-lead">
+        <span class="prompt">#</span> <span data-bind="notesLead">把踩过的坑、查过的资料、验证过的方案整理成笔记，希望能帮到同样在路上的人。</span>
+      </p>
+      <div class="notes-grid" id="notesGrid">
+        <!-- 文章卡片由 script.js 渲染 -->
+      </div>
+      <div class="cert-box">
+        <h3><span class="prompt">#</span> 认证与持续学习</h3>
+        <ul class="chips" id="certList">
+          <li>HCIA/HCIP (华为)</li><li>H3C 认证</li><li>CCNP 学习中</li><li>软考网络工程师</li><li>持续备考 HCIE</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="section-head">
+        <span class="idx">05.</span>
+        <h2>联系我<span class="cursor small" aria-hidden="true">_</span></h2>
+        <div class="line"></div>
+      </div>
+      <div class="contact-box">
+        <p class="contact-lead" data-bind="contactLead">有网络问题、合作项目或只是想聊聊技术？给我发消息。</p>
+        <div class="contact-links" id="contactLinks">
+          <a href="mailto:you@example.com">✉ you@example.com</a>
+          <a href="https://github.com/yourname" target="_blank" rel="noopener">⌥ github.com/yourname</a>
+          <a href="https://www.linkedin.com/in/yourname" target="_blank" rel="noopener">◈ linkedin.com/in/yourname</a>
+        </div>
+        <p class="contact-foot"><span class="prompt">$</span> echo "Thanks for stopping by 👋"</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> <span data-bind="footerName">Your Name</span></span>
+    <span><span data-bind="footerNote">built with HTML + CSS + JS, hosted on GitHub Pages</span></span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
