@@ -558,6 +558,10 @@ function initLive2d() {
       dockedPosition: 'left',
       mobileDisplay: false,
       sayHello: false,
+      // 过滤掉内置的「关于」菜单项（其点击会打开 https://oml2d.com，已跳转诈骗网页）
+      menus: {
+        items: (defaultItems) => defaultItems.filter((item) => item.id !== 'About'),
+      },
       models: [
         {
           path: 'assets/live2d/imuncle22/model.default.json',
