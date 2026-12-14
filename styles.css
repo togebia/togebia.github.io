@@ -66,6 +66,10 @@ body::before {
 #oml2d_root {
   z-index: 60 !important;
 }
+/* 兜底：即便浏览器缓存了旧脚本，也强制隐藏内置菜单（含诈骗跳转的“关于”） */
+#oml2d-menus {
+  display: none !important;
+}
 
 /* 顶部栏 */
 .topbar {
