@@ -6,11 +6,11 @@
  * --------------------------------------------------------------- */
 const siteConfig = {
   // 身份与页面元信息
-  name: 'Your Name',
-  username: 'yourname',
-  pageTitle: 'yourname // 数通工程师个人主页',
+  name: 'Togebia',
+  username: 'togebia',
+  pageTitle: 'Togebia // 数通工程师个人主页',
   description: '数通工程师个人主页 — 网络项目、技能与知识分享。',
-  brandPath: '/home/yourname',
+  brandPath: '/home/togebia',
 
   // Hero 区
   heroEyebrow: 'SYSTEM ONLINE — 欢迎访问我的终端',
@@ -18,7 +18,7 @@ const siteConfig = {
 
   // 终端自我介绍卡片
   whoami: {
-    name: 'Your Name',
+    name: 'Togebia',
     role: '数通工程师 / Network Engineer',
     stack: 'BGP / OSPF / MPLS / VLAN',
     vendor: '华为 / 华三 / 思科',
@@ -77,8 +77,8 @@ const siteConfig = {
   contact: {
     lead: '有网络问题、合作项目或只是想聊聊技术？给我发消息。',
     email: 'you@example.com',
-    github: 'https://github.com/yourname',
-    linkedin: 'https://www.linkedin.com/in/yourname',
+    github: 'https://github.com/togebia',
+    linkedin: 'https://www.linkedin.com/in/togebia',
   },
 
   // 页脚
