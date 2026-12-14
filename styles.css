@@ -52,6 +52,16 @@ body::before {
   z-index: 0;
 }
 
+/* 点击粒子特效画布：覆盖全屏但不拦截任何交互 */
+.click-particles {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
 /* 顶部栏 */
 .topbar {
   position: sticky;

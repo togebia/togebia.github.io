@@ -463,6 +463,90 @@ function initYear() {
 }
 
 /* ---------------------------------------------------------------
+ * 5.5 点击粒子特效（全页，纯 canvas，无外部依赖）
+ * --------------------------------------------------------------- */
+function initClickEffect() {
+  // 尊重系统「减少动态效果」设置
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'click-particles';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) { canvas.remove(); return; }
+
+  let dpr = 1;
+  function resize() {
+    dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const MAX_PARTICLES = 200;
+  const PER_CLICK = 14;
+  const palette = ['#38bdf8', '#22c55e', '#a3e635', '#818cf8', '#e2e8f0'];
+  const particles = [];
+  let rafId = null;
+
+  function spawn(x, y) {
+    // 读取当前主题强调色，让粒子在深浅主题下都协调
+    let accent = null;
+    try {
+      accent = getComputedStyle(document.body).getPropertyValue('--accent').trim();
+    } catch (e) { /* 忽略，使用默认调色板 */ }
+    for (let i = 0; i < PER_CLICK; i++) {
+      if (particles.length >= MAX_PARTICLES) particles.shift();
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 1.5 + Math.random() * 3.5;
+      const life = 38 + Math.floor(Math.random() * 26);
+      particles.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 1,
+        life,
+        maxLife: life,
+        size: 1.5 + Math.random() * 2.5,
+        color: (accent && Math.random() < 0.5) ? accent : palette[Math.floor(Math.random() * palette.length)],
+      });
+    }
+    if (rafId === null) rafId = requestAnimationFrame(animate);
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.08;          // 轻微重力
+      p.vx *= 0.99;
+      p.life--;
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (particles.length) {
+      rafId = requestAnimationFrame(animate);
+    } else {
+      rafId = null;
+    }
+  }
+
+  // 全页触发：pointerdown 同时覆盖鼠标点击与触摸
+  document.addEventListener('pointerdown', (e) => {
+    spawn(e.clientX, e.clientY);
+  }, { passive: true });
+}
+
+/* ---------------------------------------------------------------
  * 6. 启动：按页面标识分发，避免文件夹页被主页配置覆盖
  * --------------------------------------------------------------- */
 function isFolderPage() {
@@ -485,4 +569,5 @@ if (isFolderPage()) {
   initTheme();
   initMobileNav();
   initYear();
+  initClickEffect();
 }
