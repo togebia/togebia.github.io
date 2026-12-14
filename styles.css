@@ -62,6 +62,11 @@ body::before {
   z-index: 9999;
 }
 
+/* OhMyLive2D 看板娘：左下角停靠，避免遮挡页面内容 */
+#oml2d_root {
+  z-index: 60 !important;
+}
+
 /* 顶部栏 */
 .topbar {
   position: sticky;

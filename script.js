@@ -547,6 +547,33 @@ function initClickEffect() {
 }
 
 /* ---------------------------------------------------------------
+ * 5.6 OhMyLive2D 看板娘：左下角停靠
+ * --------------------------------------------------------------- */
+function initLive2d() {
+  // 已把 oh-my-live2d 0.19.3 与 shizuku 模型资源下载到本仓库，
+  // 完全本地加载（模型源 model.oml2d.com 已被劫持，不再使用）。
+  if (typeof window.OML2D === 'undefined' || typeof window.OML2D.loadOml2d !== 'function') return;
+  try {
+    window.OML2D.loadOml2d({
+      dockedPosition: 'left',
+      mobileDisplay: false,
+      sayHello: false,
+      models: [
+        {
+          path: 'assets/live2d/shizuku/shizuku.model.json',
+          scale: 0.2,
+          volume: 0,
+          position: [0, 20],
+          stageStyle: { height: 320, width: 360 },
+        },
+      ],
+    });
+  } catch (err) {
+    console.warn('[live2d] 看板娘加载失败:', err);
+  }
+}
+
+/* ---------------------------------------------------------------
  * 6. 启动：按页面标识分发，避免文件夹页被主页配置覆盖
  * --------------------------------------------------------------- */
 function isFolderPage() {
@@ -570,4 +597,5 @@ if (isFolderPage()) {
   initMobileNav();
   initYear();
   initClickEffect();
+  initLive2d();
 }
