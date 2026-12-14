@@ -51,8 +51,8 @@ const siteConfig = {
     { title: '自动化 & 运维', items: ['Python', 'Shell', 'Netmiko', 'Ansible', 'Zabbix', 'Grafana'] },
   ],
 
-  // 认证
-  certifications: ['HCIA/HCIP (华为)', 'H3C 认证', 'CCNP 学习中', '软考网络工程师', '持续备考 HCIE'],
+  // 软件工具
+  tools: ['VS Code', 'Git', 'Wireshark', 'Postman', 'MobaXterm', 'WinSCP', 'Draw.io', 'Notepad++'],
 
   // 知识共享引导语
   notesLead: '把踩过的坑、查过的资料、验证过的方案整理成笔记，希望能帮到同样在路上的人。',
@@ -231,10 +231,10 @@ function renderConfig() {
     `).join('');
   }
 
-  // 认证
+  // 软件工具
   const certList = document.getElementById('certList');
   if (certList) {
-    certList.innerHTML = siteConfig.certifications.map((c) => `<li>${escapeHtml(c)}</li>`).join('');
+    certList.innerHTML = siteConfig.tools.map((c) => `<li>${escapeHtml(c)}</li>`).join('');
   }
 
   // 知识共享引导语
