@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>知识共享 // 数通工程师个人主页</title>
+  <meta name="description" content="知识共享目录 — 技术笔记、排障记录与学习总结。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .folder-head { max-width: 1080px; margin: 0 auto; padding: 3.5rem 1.25rem 1rem; }
+    .folder-head .idx { font-family: var(--font-mono); color: var(--accent-2); }
+    .folder-head h1 { font-size: 1.8rem; margin: .4rem 0; }
+    .folder-head p { color: var(--muted); }
+    .folder-body { max-width: 1080px; margin: 0 auto; padding: 1rem 1.25rem 4rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><span class="prompt">~</span><span>/home/notes</span></a>
+    <nav id="primaryNav" class="nav" aria-label="主导航">
+      <a href="../index.html#about">关于</a>
+      <a href="../index.html#skills">技能</a>
+      <a href="../index.html#projects">项目</a>
+      <a href="../index.html#notes">知识</a>
+      <a href="../index.html#contact">联系</a>
+    </nav>
+    <div class="topbar-actions">
+      <button id="themeToggle" class="icon-btn" aria-label="切换主题" title="切换主题">◐</button>
+      <button id="navToggle" class="icon-btn nav-toggle" aria-label="展开菜单" aria-controls="primaryNav" aria-expanded="false" title="展开菜单">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="folder-head">
+      <span class="idx">$ cd ~/notes</span>
+      <h1>知识共享<span class="cursor small">_</span></h1>
+      <p>踩过的坑、查过的资料、验证过的方案，都会整理成笔记放在这个目录里。</p>
+    </div>
+    <div class="folder-body">
+      <div class="notes-grid">
+        <article class="note-card coming-soon">
+          <div class="soon-badge">✦ COMING SOON</div>
+          <h3>敬请期待</h3>
+          <p>技术笔记正在沉淀中。文章上线后，会以卡片形式列在这里，并链接到本文件夹中上传的对应文件。</p>
+          <a class="soon-link" href="../index.html">返回主页 →</a>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>© <span class="year"></span> yourname</span>
+    <span>hosted on GitHub Pages</span>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+    var toggle = document.getElementById('themeToggle');
+    if (localStorage.getItem('theme') === 'light') document.body.classList.add('light');
+    if (toggle) toggle.addEventListener('click', function () {
+      var light = document.body.classList.toggle('light');
+      localStorage.setItem('theme', light ? 'light' : 'dark');
+    });
+    var nav = document.getElementById('primaryNav');
+    var navToggle = document.getElementById('navToggle');
+    function closeNav() {
+      if (!nav || !navToggle) return;
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.textContent = '☰';
+    }
+    if (navToggle) navToggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.textContent = open ? '✕' : '☰';
+    });
+    if (nav) nav.addEventListener('click', function (e) { if (e.target.closest('a')) closeNav(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(); });
+  </script>
+</body>
+</html>

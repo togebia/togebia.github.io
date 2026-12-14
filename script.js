@@ -55,6 +55,22 @@ const siteConfig = {
   // 知识共享引导语
   notesLead: '把踩过的坑、查过的资料、验证过的方案整理成笔记，希望能帮到同样在路上的人。',
 
+  // 暂无真实内容时的占位卡片：点击跳转到对应文件夹的索引页
+  comingSoon: {
+    projects: {
+      title: '敬请期待',
+      desc: '项目案例正在整理中，精彩内容即将上线。欢迎稍后回来查看，或先前往项目目录逛逛。',
+      link: 'projects/index.html',
+      linkLabel: '前往项目目录 →',
+    },
+    notes: {
+      title: '敬请期待',
+      desc: '技术笔记正在沉淀中，把踩过的坑与验证过的方案写成文章后再与大家分享。',
+      link: 'notes/index.html',
+      linkLabel: '前往知识库 →',
+    },
+  },
+
   // 联系方式
   contact: {
     lead: '有网络问题、合作项目或只是想聊聊技术？给我发消息。',
@@ -69,87 +85,19 @@ const siteConfig = {
 
 /* ---------------------------------------------------------------
  * 2. 内容数据：增删项目 / 文章 / 打字机句子，改这里即可
+ *    说明：暂无真实内容与对应链接，先用「敬请期待」卡片占位。
+ *    以后有内容时，把条目填回下面两个数组即可（link 用相对路径，
+ *    指向 projects/ 或 notes/ 文件夹中上传的文件）；数组非空时
+ *    会自动优先渲染真实内容，占位卡片自动隐藏。
  * --------------------------------------------------------------- */
 const projects = [
-  {
-    icon: '▸',
-    name: '数据中心网络改造',
-    desc: '完成某数据中心核心-汇聚-接入三层网络架构升级，实施 MPLS + BGP 方案，业务零中断割接。',
-    stack: ['BGP', 'MPLS', '华为 CE', 'VRRP'],
-    link: 'https://github.com/yourname',
-  },
-  {
-    icon: '▸',
-    name: '多分支 SD-WAN 互联',
-    desc: '为 20+ 分支机构部署 IPSec 隧道与 SD-WAN 互联，统一流量调度与链路备份。',
-    stack: ['IPSec', 'SD-WAN', 'OSPF', 'QoS'],
-    link: 'https://github.com/yourname',
-  },
-  {
-    icon: '▸',
-    name: '网络自动化巡检工具',
-    desc: '基于 Python + Netmiko 批量采集设备配置与状态，自动生成巡检报告，效率提升 10 倍。',
-    stack: ['Python', 'Netmiko', 'SSH', 'Excel'],
-    link: 'https://github.com/yourname',
-  },
-  {
-    icon: '▸',
-    name: '网络监控告警平台',
-    desc: '使用 Zabbix + Grafana 构建设备监控与流量看板，实现故障分钟级发现与告警。',
-    stack: ['Zabbix', 'Grafana', 'SNMP', '告警'],
-    link: 'https://github.com/yourname',
-  },
+  // 示例（取消注释并修改即可启用）：
+  // { icon: '▸', name: '项目标题', desc: '项目简介', stack: ['BGP', 'MPLS'], link: 'projects/xxx.html' },
 ];
 
 const notes = [
-  {
-    tag: '路由协议',
-    title: 'BGP 路由选路规则详解与排障思路',
-    desc: '从公认属性到选路十三步，结合真实案例讲清楚 BGP 为什么这样选路，以及常见故障的定位方法。',
-    date: '2025-11-20',
-    read: '8 min',
-    link: 'https://github.com/yourname',
-  },
-  {
-    tag: '故障排查',
-    title: '一次 OSPF 邻居震荡的完整排查记录',
-    desc: '从现象、抓包到根因（MTU 不一致 + 区域认证 mismatch），还原一次经典的 OSPF 邻居反复 Up/Down。',
-    date: '2025-10-05',
-    read: '12 min',
-    link: 'https://github.com/yourname',
-  },
-  {
-    tag: '数据中心',
-    title: '数据中心网络架构：从三层到 Spine-Leaf',
-    desc: '对比传统三层架构与 Spine-Leaf 拓扑，讨论下联收敛比、ECMP 与东西向流量场景下的选型。',
-    date: '2025-09-18',
-    read: '10 min',
-    link: 'https://github.com/yourname',
-  },
-  {
-    tag: '网络自动化',
-    title: '用 Python 批量备份华为交换机配置',
-    desc: '基于 Netmiko 实现登录、抓取配置、按日期归档的完整脚本，附异常处理与多设备并发。',
-    date: '2025-08-30',
-    read: '6 min',
-    link: 'https://github.com/yourname',
-  },
-  {
-    tag: '基础概念',
-    title: 'VLAN、Trunk 与子接口：一张图讲明白',
-    desc: '用拓扑图 + 配置片段梳理二层隔离、Trunk 打标签与单臂路由的实现差异。',
-    date: '2025-07-12',
-    read: '5 min',
-    link: 'https://github.com/yourname',
-  },
-  {
-    tag: '工具',
-    title: 'Wireshark 抓包分析 TCP 三次握手与重传',
-    desc: '通过真实抓包文件，逐包解读 SYN/SYN-ACK/ACK、seq 与 ACK 确认号，以及重传的典型特征。',
-    date: '2025-06-02',
-    read: '9 min',
-    link: 'https://github.com/yourname',
-  },
+  // 示例（取消注释并修改即可启用）：
+  // { tag: '路由协议', title: '文章标题', desc: '文章摘要', date: '2025-11-20', read: '8 min', link: 'notes/xxx.html' },
 ];
 
 const phrases = [
@@ -173,10 +121,13 @@ function escapeHtml(value) {
   })[ch]);
 }
 
-// 只允许 http(s)、mailto、锚点、站内路径，拦截 javascript: 等伪协议
+// 只允许 http(s)、mailto、锚点、站内根路径与相对路径，拦截 javascript: 等伪协议
 function safeUrl(value) {
   const url = String(value ?? '').trim();
-  return /^(https?:\/\/|mailto:|#|\/)/i.test(url) ? url : '#';
+  if (/^(https?:\/\/|mailto:|#|\/)/i.test(url)) return url;
+  // 允许指向站内文件夹/文件的相对路径（如 projects/index.html、notes/xxx.html）
+  if (/^[\w.-]+(\/[\w.-]+)*$/.test(url)) return url;
+  return '#';
 }
 
 // 把配置里的纯文本写入带 data-bind 的元素
@@ -279,9 +230,25 @@ function renderConfig() {
   }
 }
 
+// 暂无真实内容时渲染的「敬请期待」占位卡片
+function comingSoonCard(cfg, className) {
+  return `
+    <article class="${className} coming-soon">
+      <div class="soon-badge">✦ COMING SOON</div>
+      <h3>${escapeHtml(cfg.title)}</h3>
+      <p>${escapeHtml(cfg.desc)}</p>
+      <a class="soon-link" href="${escapeHtml(safeUrl(cfg.link))}">${escapeHtml(cfg.linkLabel)}</a>
+    </article>
+  `;
+}
+
 function renderProjects() {
   const grid = document.getElementById('projectGrid');
   if (!grid) return;
+  if (!projects.length) {
+    grid.innerHTML = comingSoonCard(siteConfig.comingSoon.projects, 'project-card');
+    return;
+  }
   grid.innerHTML = projects.map((p) => `
     <article class="project-card">
       <div class="project-top">
@@ -298,6 +265,10 @@ function renderProjects() {
 function renderNotes() {
   const grid = document.getElementById('notesGrid');
   if (!grid) return;
+  if (!notes.length) {
+    grid.innerHTML = comingSoonCard(siteConfig.comingSoon.notes, 'note-card');
+    return;
+  }
   grid.innerHTML = notes.map((n) => `
     <a class="note-card" href="${escapeHtml(safeUrl(n.link))}" target="_blank" rel="noopener noreferrer">
       <div class="note-top">
