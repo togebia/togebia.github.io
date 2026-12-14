@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>知识共享 // 数通工程师个人主页</title>
-  <meta name="description" content="知识共享目录 — 技术笔记、排障记录与学习总结。" />
+  <meta name="description" content="知识共享目录 — 技术笔记、故障案例与学习总结。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -15,9 +15,11 @@
     .folder-head h1 { font-size: 1.8rem; margin: .4rem 0; }
     .folder-head p { color: var(--muted); }
     .folder-body { max-width: 1080px; margin: 0 auto; padding: 1rem 1.25rem 4rem; }
+    .folder-subhead { margin: 2rem 0 1rem; font-family: var(--font-mono); font-size: 1rem; color: var(--text); }
+    .folder-subhead .prompt { color: var(--accent-2); }
   </style>
 </head>
-<body>
+<body data-page="folder">
   <header class="topbar">
     <a class="brand" href="../index.html"><span class="prompt">~</span><span>/home/notes</span></a>
     <nav id="primaryNav" class="nav" aria-label="主导航">
@@ -40,11 +42,22 @@
       <p>踩过的坑、查过的资料、验证过的方案，都会整理成笔记放在这个目录里。</p>
     </div>
     <div class="folder-body">
-      <div class="notes-grid">
+      <h2 class="folder-subhead"><span class="prompt">#</span> 技术笔记 <span id="notesCount" class="note-meta"></span></h2>
+      <div class="notes-grid" id="notesGrid">
         <article class="note-card coming-soon">
           <div class="soon-badge">✦ COMING SOON</div>
           <h3>敬请期待</h3>
           <p>技术笔记正在沉淀中。文章上线后，会以卡片形式列在这里，并链接到本文件夹中上传的对应文件。</p>
+          <a class="soon-link" href="../index.html">返回主页 →</a>
+        </article>
+      </div>
+
+      <h2 class="folder-subhead"><span class="prompt">#</span> 故障案例 <span id="incidentCount" class="note-meta"></span></h2>
+      <div class="notes-grid" id="incidentGrid">
+        <article class="note-card coming-soon">
+          <div class="soon-badge">✦ COMING SOON</div>
+          <h3>敬请期待</h3>
+          <p>故障案例正在整理中。每上传一个案例，主页的「故障案例」计数会自动 +1。</p>
           <a class="soon-link" href="../index.html">返回主页 →</a>
         </article>
       </div>
@@ -56,6 +69,7 @@
     <span>hosted on GitHub Pages</span>
   </footer>
 
+  <script src="../script.js"></script>
   <script>
     document.querySelectorAll('.year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
     var toggle = document.getElementById('themeToggle');

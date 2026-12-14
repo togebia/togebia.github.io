@@ -242,6 +242,7 @@ main { position: relative; z-index: 1; }
   text-align: center;
 }
 .stat-num { display: block; font-family: var(--font-mono); font-size: 1.8rem; color: var(--accent); font-weight: 700; }
+.stat-num.stat-na { color: var(--muted); font-size: 1.5rem; }
 .stat-label { font-size: .78rem; color: var(--muted); }
 
 /* Skills */

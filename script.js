@@ -33,12 +33,14 @@ const siteConfig = {
 从<strong>路由协议调优</strong>到<strong>网络故障排查</strong>，从割接方案设计到自动化运维脚本，喜欢把复杂的网络问题拆解成清晰、可落地的方案。
 相信<span class="accent">稳定的网络</span>与<span class="accent">清晰的文档</span>同样重要。工作之外，我会整理技术笔记、分享实战经验，也乐于和同行交流。`,
 
-  // 统计数字（count 为最终值，suffix 为后缀，如 999+）
+  // 统计数字
+  // 固定项用 count（可加 suffix）；动态项用 dynamic 指向内容数组，
+  // 数组为空显示 N/A，每上传一条内容自动 +1（两个动态项独立计算）。
   stats: [
     { count: 5, label: '年数通经验' },
     { count: 30, label: '网络割接项目' },
-    { count: 120, label: '技术笔记' },
-    { count: 999, suffix: '+', label: '故障案例 / 热爱' },
+    { dynamic: 'notes', label: '技术笔记' },
+    { dynamic: 'incidents', label: '故障案例' },
   ],
 
   // 技能栈
@@ -98,6 +100,14 @@ const projects = [
 const notes = [
   // 示例（取消注释并修改即可启用）：
   // { tag: '路由协议', title: '文章标题', desc: '文章摘要', date: '2025-11-20', read: '8 min', link: 'notes/xxx.html' },
+];
+
+// 故障案例（与 notes 独立计数：主页「故障案例」统计 = 本数组条目数，空则显示 N/A）
+// 每上传一个案例，在下面加一条记录即可，主页计数自动 +1；
+// 案例详情文件放在 notes/ 文件夹，并在 notes/index.html 的案例区展示。
+const incidents = [
+  // 示例（取消注释并修改即可启用）：
+  // { tag: '故障排查', title: '案例标题', desc: '现象与根因简述', date: '2025-11-20', link: 'notes/incident-xxx.html' },
 ];
 
 const phrases = [
@@ -185,15 +195,29 @@ function renderConfig() {
   const aboutText = document.getElementById('aboutText');
   if (aboutText) aboutText.innerHTML = siteConfig.about;
 
-  // 统计数字
+  // 统计数字（dynamic 项按内容数组长度实时计算，空数组显示 N/A）
+  const dynamicSources = { notes: notes, incidents: incidents };
   const statsGrid = document.getElementById('statsGrid');
   if (statsGrid) {
-    statsGrid.innerHTML = siteConfig.stats.map((s) => `
-      <div class="stat">
-        <span class="stat-num" data-count="${Number(s.count) || 0}" data-suffix="${escapeHtml(s.suffix || '')}">0</span>
-        <span class="stat-label">${escapeHtml(s.label)}</span>
-      </div>
-    `).join('');
+    statsGrid.innerHTML = siteConfig.stats.map((s) => {
+      let count, suffix;
+      if (s.dynamic) {
+        const source = dynamicSources[s.dynamic];
+        count = Array.isArray(source) ? source.length : 0;
+        suffix = s.suffix || '';
+      } else {
+        count = Number(s.count) || 0;
+        suffix = s.suffix || '';
+      }
+      const isNA = Boolean(s.dynamic) && count === 0;
+      const display = isNA ? 'N/A' : '0';
+      return `
+        <div class="stat">
+          <span class="stat-num${isNA ? ' stat-na' : ''}" data-count="${isNA ? 'NA' : count}" data-suffix="${escapeHtml(suffix)}">${display}</span>
+          <span class="stat-label">${escapeHtml(s.label)}</span>
+        </div>
+      `;
+    }).join('');
   }
 
   // 技能卡片
@@ -282,6 +306,49 @@ function renderNotes() {
   `).join('');
 }
 
+// 故障案例列表：有内容时渲染，为空时保留页面自带的「敬请期待」静态卡片
+function renderIncidents() {
+  const grid = document.getElementById('incidentGrid');
+  if (!grid) return;
+  const list = (typeof incidents !== 'undefined' && Array.isArray(incidents)) ? incidents : [];
+  if (!list.length) return;
+  grid.innerHTML = list.map((n) => `
+    <a class="note-card" href="${escapeHtml(safeUrl(n.link))}" target="_blank" rel="noopener noreferrer">
+      <div class="note-top">
+        <span class="note-tag">${escapeHtml(n.tag)}</span>
+        <span class="note-meta">${escapeHtml(n.date || '')}</span>
+      </div>
+      <h3>${escapeHtml(n.title)}</h3>
+      <p>${escapeHtml(n.desc)}</p>
+      <span class="note-more">查看案例 →</span>
+    </a>
+  `).join('');
+}
+
+// 知识库文件夹页：计数与列表均由同一份数据驱动，空数组显示 N/A
+function renderFolderPage() {
+  const notesCount = document.getElementById('notesCount');
+  if (notesCount) notesCount.textContent = notes.length ? `${notes.length} 篇` : 'N/A';
+  const incidentCount = document.getElementById('incidentCount');
+  if (incidentCount) incidentCount.textContent = incidents.length ? `${incidents.length} 个` : 'N/A';
+
+  const notesGrid = document.getElementById('notesGrid');
+  if (notesGrid && notes.length) {
+    notesGrid.innerHTML = notes.map((n) => `
+      <a class="note-card" href="${escapeHtml(safeUrl(n.link))}" target="_blank" rel="noopener noreferrer">
+        <div class="note-top">
+          <span class="note-tag">${escapeHtml(n.tag)}</span>
+          <span class="note-meta">${escapeHtml(n.date)} · ${escapeHtml(n.read)}</span>
+        </div>
+        <h3>${escapeHtml(n.title)}</h3>
+        <p>${escapeHtml(n.desc)}</p>
+        <span class="note-more">阅读笔记 →</span>
+      </a>
+    `).join('');
+  }
+  renderIncidents();
+}
+
 /* ---------------------------------------------------------------
  * 5. 交互：打字机 / 数字动画 / 主题 / 移动端菜单 / 年份
  * --------------------------------------------------------------- */
@@ -318,8 +385,12 @@ function initTypewriter() {
 
 function initCounters() {
   const counters = document.querySelectorAll('.stat-num');
+  // N/A 项（无内容）直接显示文本，不参与数字动画
+  const isNa = (el) => el.dataset.count === 'NA' || el.classList.contains('stat-na');
   if (!counters.length || !('IntersectionObserver' in window)) {
-    counters.forEach((el) => { el.textContent = el.dataset.count + (el.dataset.suffix || ''); });
+    counters.forEach((el) => {
+      el.textContent = isNa(el) ? 'N/A' : (Number(el.dataset.count) || 0) + (el.dataset.suffix || '');
+    });
     return;
   }
 
@@ -327,6 +398,7 @@ function initCounters() {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       const el = entry.target;
+      if (isNa(el)) { observer.unobserve(el); return; }
       const target = Number(el.dataset.count) || 0;
       const suffix = el.dataset.suffix || '';
       const step = Math.max(1, Math.ceil(target / 40));
@@ -391,13 +463,26 @@ function initYear() {
 }
 
 /* ---------------------------------------------------------------
- * 6. 启动
+ * 6. 启动：按页面标识分发，避免文件夹页被主页配置覆盖
  * --------------------------------------------------------------- */
-renderConfig();
-renderProjects();
-renderNotes();
-initTypewriter();
-initCounters();
-initTheme();
-initMobileNav();
-initYear();
+function isFolderPage() {
+  return document.body && document.body.dataset && document.body.dataset.page === 'folder';
+}
+
+if (isFolderPage()) {
+  // 知识库 / 项目目录页：只渲染列表与计数，不覆盖标题、品牌与英雄区
+  renderFolderPage();
+  initTheme();
+  initMobileNav();
+} else {
+  // 主页：完整渲染
+  renderConfig();
+  renderProjects();
+  renderNotes();
+  renderIncidents();
+  initTypewriter();
+  initCounters();
+  initTheme();
+  initMobileNav();
+  initYear();
+}
