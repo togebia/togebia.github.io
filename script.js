@@ -550,8 +550,8 @@ function initClickEffect() {
  * 5.6 OhMyLive2D 看板娘：左下角停靠
  * --------------------------------------------------------------- */
 function initLive2d() {
-  // 已把 oh-my-live2d 0.19.3 与 shizuku 模型资源下载到本仓库，
-  // 完全本地加载（模型源 model.oml2d.com 已被劫持，不再使用）。
+  // 已把 oh-my-live2d 0.19.3 与 imuncle 22 号模型资源下载到本仓库，
+  // 完全本地加载（模型源 https://imuncle.github.io/live2d/ ，不使用外链）。
   if (typeof window.OML2D === 'undefined' || typeof window.OML2D.loadOml2d !== 'function') return;
   try {
     window.OML2D.loadOml2d({
@@ -560,7 +560,7 @@ function initLive2d() {
       sayHello: false,
       models: [
         {
-          path: 'assets/live2d/shizuku/shizuku.model.json',
+          path: 'assets/live2d/imuncle22/model.default.json',
           scale: 0.2,
           volume: 0,
           position: [0, 20],
