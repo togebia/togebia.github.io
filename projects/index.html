@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../styles.css?v=20261215" />
   <style>
     .folder-head { max-width: 1080px; margin: 0 auto; padding: 3.5rem 1.25rem 1rem; }
     .folder-head .idx { font-family: var(--font-mono); color: var(--accent-2); }
@@ -19,7 +19,7 @@
     .back-link:hover { color: var(--accent-2); }
   </style>
 </head>
-<body>
+<body data-page="folder" class="light">
   <header class="topbar">
     <a class="brand" href="../index.html"><span class="prompt">~</span><span>/home/projects</span></a>
     <nav id="primaryNav" class="nav" aria-label="主导航">
@@ -43,10 +43,21 @@
     </div>
     <div class="folder-body">
       <div class="projects-grid">
+        <a class="project-card" href="./gpustack/index.html">
+          <div class="project-top">
+            <span class="project-icon">▣ GPUSTACK</span>
+            <span class="project-link">阅读报告 →</span>
+          </div>
+          <h3>GPUStack 单机一体化部署安装报告</h3>
+          <p>RTX 4090 + GPUStack v2.3.1 + vLLM，含环境规划、systemd 托管、推理验证与踩坑排障（脱敏版）。</p>
+          <div class="project-stack">
+            <span>AI</span><span>本地部署</span><span>GPU</span><span>vLLM</span>
+          </div>
+        </a>
         <article class="project-card coming-soon">
           <div class="soon-badge">✦ COMING SOON</div>
           <h3>敬请期待</h3>
-          <p>项目案例正在整理中。内容上线后，会在下方以卡片形式列出，并链接到本文件夹中上传的对应文件。</p>
+          <p>更多项目案例正在整理中。内容上线后，会在下方以卡片形式列出，并链接到本文件夹中上传的对应文件。</p>
           <a class="soon-link" href="../index.html">返回主页 →</a>
         </article>
       </div>
@@ -58,30 +69,11 @@
     <span>hosted on GitHub Pages</span>
   </footer>
 
+  <script src="../assets/live2d/lib/oml2d.min.js?v=20261214"></script>
+  <script src="../script.js?v=20261214"></script>
   <script>
-    // 本页只需主题切换 / 移动菜单 / 年份，避免加载主页渲染逻辑覆盖标题
+    // 主题切换 / 移动菜单 / 年份由 script.js 统一处理；此处只补齐页脚年份。
     document.querySelectorAll('.year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
-    var toggle = document.getElementById('themeToggle');
-    if (localStorage.getItem('theme') === 'light') document.body.classList.add('light');
-    if (toggle) toggle.addEventListener('click', function () {
-      var light = document.body.classList.toggle('light');
-      localStorage.setItem('theme', light ? 'light' : 'dark');
-    });
-    var nav = document.getElementById('primaryNav');
-    var navToggle = document.getElementById('navToggle');
-    function closeNav() {
-      if (!nav || !navToggle) return;
-      nav.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-      navToggle.textContent = '☰';
-    }
-    if (navToggle) navToggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded', String(open));
-      navToggle.textContent = open ? '✕' : '☰';
-    });
-    if (nav) nav.addEventListener('click', function (e) { if (e.target.closest('a')) closeNav(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(); });
   </script>
 </body>
 </html>

@@ -299,6 +299,18 @@ main { position: relative; z-index: 1; }
   gap: .8rem;
   transition: border-color .2s, transform .2s;
 }
+/* 整卡即为链接：去掉浏览器默认下划线与「已访问」紫色 */
+a.project-card,
+a.project-card:visited,
+a.project-card:hover,
+a.project-card:active { text-decoration: none; color: inherit; }
+/* 卡片里的文档题目使用正常文字色（浅色主题下即黑色），访问后不再变紫 */
+a.project-card h3,
+a.project-card:visited h3,
+a.project-card:hover h3 {
+  color: var(--text);
+  -webkit-text-fill-color: var(--text);
+}
 .project-card:hover { border-color: var(--accent-2); transform: translateY(-3px); }
 .project-top { display: flex; justify-content: space-between; align-items: center; }
 .project-icon { font-family: var(--font-mono); color: var(--accent-2); font-size: 1.2rem; }

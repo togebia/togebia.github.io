@@ -420,7 +420,8 @@ function initCounters() {
 
 function initTheme() {
   const toggle = document.getElementById('themeToggle');
-  if (localStorage.getItem('theme') === 'light') document.body.classList.add('light');
+  // 默认浅色：body 上已带 light 类；仅当用户明确选择过深色时才移除
+  if (localStorage.getItem('theme') === 'dark') document.body.classList.remove('light');
   if (!toggle) return;
 
   toggle.addEventListener('click', () => {
@@ -553,6 +554,15 @@ function initLive2d() {
   // 已把 oh-my-live2d 0.19.3 与 imuncle 22 号模型资源下载到本仓库，
   // 完全本地加载（模型源 https://imuncle.github.io/live2d/ ，不使用外链）。
   if (typeof window.OML2D === 'undefined' || typeof window.OML2D.loadOml2d !== 'function') return;
+  // 子页面（projects/、projects/gpustack/、notes/）位于不同层级，
+  // 模型路径需要补上对应的相对前缀。从本脚本的实际 src 推导前缀：
+  // 主页 script.js → ''，子目录 ../script.js → '../'（兼容末尾斜杠与仓库前缀）。
+  var prefix = '';
+  var scripts = document.querySelectorAll('script[src]');
+  for (var i = 0; i < scripts.length; i++) {
+    var m = (scripts[i].getAttribute('src') || '').match(/^(.*\/)?script\.js/);
+    if (m) { prefix = m[1] || ''; break; }
+  }
   try {
     window.OML2D.loadOml2d({
       dockedPosition: 'left',
@@ -562,7 +572,7 @@ function initLive2d() {
       menus: { disable: true },
       models: [
         {
-          path: 'assets/live2d/imuncle22/model.default.json',
+          path: prefix + 'assets/live2d/imuncle22/model.default.json',
           scale: 0.2,
           volume: 0,
           position: [0, 20],
@@ -581,12 +591,23 @@ function initLive2d() {
 function isFolderPage() {
   return document.body && document.body.dataset && document.body.dataset.page === 'folder';
 }
+function isDocPage() {
+  return document.body && document.body.dataset && document.body.dataset.page === 'doc';
+}
 
 if (isFolderPage()) {
   // 知识库 / 项目目录页：只渲染列表与计数，不覆盖标题、品牌与英雄区
   renderFolderPage();
   initTheme();
   initMobileNav();
+  initClickEffect();
+  initLive2d();
+} else if (isDocPage()) {
+  // 文档页：不渲染主页配置，但主题切换、菜单、特效、看板娘与全站一致
+  initTheme();
+  initMobileNav();
+  initClickEffect();
+  initLive2d();
 } else {
   // 主页：完整渲染
   renderConfig();
