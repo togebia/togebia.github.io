@@ -76,9 +76,8 @@ const siteConfig = {
   // 联系方式
   contact: {
     lead: '有网络问题、合作项目或只是想聊聊技术？给我发消息。',
-    email: 'you@example.com',
+    email: 'toge99999@163.com',
     github: 'https://github.com/togebia',
-    linkedin: 'https://www.linkedin.com/in/togebia',
   },
 
   // 页脚
@@ -245,7 +244,6 @@ function renderConfig() {
     const links = [
       { url: `mailto:${siteConfig.contact.email}`, label: `✉ ${siteConfig.contact.email}`, external: false },
       { url: siteConfig.contact.github, label: '⌥ github.com/' + siteConfig.username, external: true },
-      { url: siteConfig.contact.linkedin, label: '◈ linkedin.com/in/' + siteConfig.username, external: true },
     ];
     contactLinks.innerHTML = links.map((l) => `
       <a href="${escapeHtml(safeUrl(l.url))}"${l.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escapeHtml(l.label)}</a>
