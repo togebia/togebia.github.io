@@ -136,6 +136,18 @@ main { position: relative; z-index: 1; }
 .section-head .idx { color: var(--accent); font-family: var(--font-mono); font-size: .9rem; }
 .section-head h2 { font-size: 1.05rem; font-weight: 700; letter-spacing: .08em; white-space: nowrap; }
 .section-head .line { flex: 1; height: 1px; background: var(--border); }
+/* 目录页常驻入口：与卡片内容解耦，填入真实卡片后依然可见 */
+.section-more {
+  font-family: var(--font-mono);
+  font-size: .82rem;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 1px dashed var(--accent);
+  padding-bottom: .1rem;
+  transition: color .2s, border-color .2s;
+}
+.section-more:hover { color: var(--accent-2); border-color: var(--accent-2); }
 
 .accent { color: var(--accent); }
 .prompt { color: var(--accent); }

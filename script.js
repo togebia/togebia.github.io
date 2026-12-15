@@ -93,8 +93,7 @@ const siteConfig = {
  *    会自动优先渲染真实内容，占位卡片自动隐藏。
  * --------------------------------------------------------------- */
 const projects = [
-  // 示例（取消注释并修改即可启用）：
-  // { icon: '▸', name: '项目标题', desc: '项目简介', stack: ['BGP', 'MPLS'], link: 'projects/xxx.html' },
+  { icon: '▣ GPUSTACK', name: 'GPUStack 单机一体化部署安装报告', desc: 'RTX 4090 + GPUStack v2.3.1 + vLLM，含环境规划、systemd 托管、推理验证与踩坑排障（脱敏版）。', stack: ['AI', '本地部署', 'GPU', 'vLLM'], link: 'projects/gpustack/index.html' },
 ];
 
 const notes = [
